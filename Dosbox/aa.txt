@@ -1,0 +1,11 @@
+[org 0x100]
+
+mov bx,a
+mov ax,[bx]
+add ax,1
+
+
+mov ax,0x4c00
+int 0x21
+
+a dw 0xFF
