@@ -1,0 +1,21 @@
+[org 0x0100]
+mov al,2
+mov bl,2
+cmp al,bl
+jne Tag2
+je Tag1
+jmp Tag2
+Tag1:
+add al, 0x0FF
+jnc Tag2
+jc Tag3
+mov ax,0x4c00
+int 0x21
+Tag2:
+sub al,bl
+mov ax,0x4c00
+int 0x21
+Tag3:
+mov ax, 0
+mov ax,0x4c00
+int 0x21
