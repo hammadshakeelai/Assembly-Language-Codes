@@ -1,0 +1,21 @@
+
+[org 0x100]
+
+mov ax,[num1]
+mov bx,[num2]
+mul bx
+mov [result_low], ax
+mov [result_high], dx
+jc end
+jp end
+jz end
+
+end:
+
+mov ax, 0x4c00
+int 0x21
+
+num1 dw 3
+num2 dw 6
+result_low db 0
+result_high db 0
