@@ -1,0 +1,21 @@
+include 'emu8086.inc'
+org 100h
+
+  
+std
+mov di,var
+add di,[size]
+add di,[size]  
+sub di,2
+mov cx,[size]  
+mov ax,0x0a
+
+rep stosw
+
+
+mov ax,0x4c00
+int 0x21
+
+var: dw 1,2,3,4,5,6,7,8
+value: dw 10
+size dw 8
