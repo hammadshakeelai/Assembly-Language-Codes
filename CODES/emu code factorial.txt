@@ -1,0 +1,23 @@
+org 100h
+              
+
+mov dx,5
+mov cx,dx
+  
+cmp ax,0x1
+jne makeEqual  
+back:
+
+tag:  
+mul cx
+loop tag  
+jmp exit
+
+;Use JNE and JNZ to check if the current number being multiplied is equal to 1.   
+makeEqual:
+mov ax,1 
+jmp back
+     
+exit:
+mov ax,0x4c00
+int 0x21
