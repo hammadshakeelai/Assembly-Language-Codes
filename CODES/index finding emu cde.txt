@@ -1,0 +1,61 @@
+include 'emu8086.inc'
+
+org 100h
+                     
+    mov bx,[arr]
+    mov cx,5
+    tag:
+        mov ax,[bx]
+        cmp ax,42
+        je areEqual  
+        print 'Value not found' 
+        add bx,2
+        print '... jump to next index'      
+        mov ah, 02h 
+        ; put 2 in ah 
+        mov dl, 13   
+        ; 13 for start of the line    
+        int 21h   
+        ; 10 for next line
+        mov dl, 10     
+        int 21h
+    loop tag         
+              
+    print 'Value not available'
+               
+    
+          
+exit:
+         
+mov ax,0x4c00
+int 0x21
+    
+arr: dw 2,0,42,1,5      
+
+areEqual:
+
+    print 'Value found'  
+    mov ah, 02h     
+    mov dl, 13      
+    int 21h
+    mov dl, 10     
+    int 21h    
+    print 'Value found at index ( ' 
+    
+    
+    
+    
+    
+    
+    
+    sub bx,[arr]
+    ;bx-arr address
+    shr bx,1
+    add bx,48 
+    
+    mov dl,bl;---   
+    mov ah,02h
+    int 21h
+    print ' )'
+    
+    jmp exit
